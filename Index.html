@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <style>
+        body {
+            background-color: #ffe6e6; /* لون الخلفية الوردي */
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden; /* لمنع ظهور أشرطة التمرير عند هروب الزر */
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        h1 {
+            color: #d32f2f;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        img {
+            width: 200px;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            position: relative;
+        }
+
+        button {
+            padding: 10px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #yesBtn {
+            background-color: #4caf50; /* لون زر نعم الأخضر */
+            color: white;
+            font-weight: bold;
+        }
+
+        #yesBtn:hover {
+            background-color: #388e3c;
+            transform: scale(1.1);
+        }
+
+        #noBtn {
+            background-color: #f44336; /* لون زر لا الأحمر */
+            color: white;
+            font-weight: bold;
+            position: absolute; /* مهم جداً لحركة الزر */
+            left: 50%; /* نبدأ بوضعه في المنتصف */
+            transform: translateX(60px); /* إزاحته قليلاً لليمين بجانب زر نعم */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img id="gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3R6eW55b3E2Z2t6eW55b3E2Z2t6eW55b3E2Z2t6eW55b3E2ZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/KztT2c4u8mYYUiMKdK/giphy.gif" alt="Cute Bear">
+        
+        <h1 id="question">Will you be my Valentine?</h1>
+        
+        <div class="buttons">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const question = document.getElementById('question');
+        const gif = document.getElementById('gif');
+        const buttonsContainer = document.querySelector('.buttons');
+
+        // دالة لتحريك زر "لا" لمكان عشوائي
+        function moveButton() {
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+            noBtn.style.transform = 'none'; // إلغاء التمركز المبدئي
+        }
+
+        // عند محاولة لمس الزر (للكمبيوتر)
+        noBtn.addEventListener('mouseover', moveButton);
+        // عند محاولة لمس الزر (للموبايل)
+        noBtn.addEventListener('touchstart', moveButton);
+
+        // عند الضغط على زر "نعم"
+        yesBtn.addEventListener('click', () => {
+            question.innerHTML = "Yay! I knew it! ❤️"; // تغيير النص
+            // تغيير الصورة لصورة احتفال
+            gif.src = "https://media.giphy.com/media/T86i6yDyOYz7J6dPhf/giphy.gif"; 
+            
+            // إخفاء الأزرار
+            noBtn.style.display = 'none';
+            yesBtn.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
